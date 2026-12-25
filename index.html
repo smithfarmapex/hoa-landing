@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smith Farm HOA — Apex, NC</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --ink: #18202c;
+      --muted: #52606d;
+      --accent: #1f5c3d;
+      --border: #dfe4ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .hero {
+      position: relative;
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(rgba(16, 32, 24, 0.52), rgba(16, 32, 24, 0.62)),
+                  url("/assets/cover.jpg") center / cover no-repeat;
+      padding: 48px 20px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; }
+    .hero p { margin: 0 0 20px; font-size: 1.1rem; opacity: 0.95; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 600;
+    }
+    main { max-width: 920px; margin: 32px auto; padding: 0 20px; display: grid; gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin: 6px 0; }
+    a { color: var(--accent); }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 24px 20px 40px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <h1>Smith Farm HOA</h1>
+      <p>Apex, North Carolina</p>
+      <a class="btn" href="https://committees.smithfarmapex.org">Committee Portal</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <div class="card">
+        <h2>Community Links</h2>
+        <ul>
+          <li><a href="https://committees.smithfarmapex.org">Committee Discussions &amp; Files</a></li>
+          <li><a href="https://example.com/payments">Dues &amp; Account Portal</a></li>
+          <li><a href="https://example.com/governing-docs">CC&amp;Rs &amp; Bylaws</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Contacts &amp; Committees</h2>
+        <ul>
+          <li>General / Admin: <a href="mailto:admin@smithfarmapex.org">admin@smithfarmapex.org</a></li>
+          <li>HOA Board: <a href="mailto:board@smithfarmapex.org">board@smithfarmapex.org</a></li>
+          <li>Garden Committee: <a href="mailto:garden@smithfarmapex.org">garden@smithfarmapex.org</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>Smith Farm Homeowners Association &middot; Apex, NC</footer>
+</body>
+</html>
