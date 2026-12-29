@@ -1,96 +1,317 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Smith Farm HOA — Apex, NC</title>
-  <link rel="icon" type="image/png" href="/assets/logo-square.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smith Farm of Apex Homeowners Association, Inc.</title>
+    <link rel="icon" type="image/png" href="/assets/logo-square.png" />
   <style>
     :root {
-      --bg: #f6f5f0;
+      --navy: #1f364d;
+      --navy-dark: #152636;
+      --accent: #2c6b9e;
+      --bg: #f4f6f8;
       --surface: #ffffff;
-      --ink: #18202c;
-      --muted: #52606d;
-      --accent: #1f5c3d;
-      --border: #dfe4ea;
+      --text: #26323d;
+      --muted: #5c6b78;
+      --border: #dce3e9;
+      --notice-bg: #eef4f9;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
       background: var(--bg);
-      line-height: 1.6;
+      line-height: 1.55;
     }
-    .hero {
-      position: relative;
-      min-height: 360px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      color: #fff;
-      background: linear-gradient(rgba(16, 32, 24, 0.52), rgba(16, 32, 24, 0.62)),
-                  url("/assets/cover.jpg") center / cover no-repeat;
-      padding: 48px 20px;
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top utility strip */
+    .utility-bar {
+      background: var(--navy-dark);
+      color: #e6edf3;
+      font-size: 0.875rem;
     }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; }
-    .hero p { margin: 0 0 20px; font-size: 1.1rem; opacity: 1; }
+    .utility-inner,
+    .nav-inner,
+    .container,
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 42px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .btn {
       display: inline-block;
-      padding: 11px 18px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-family: Arial, Helvetica, sans-serif;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 0.875rem;
       font-weight: 600;
+      text-decoration: none !important;
+      border: 1px solid transparent;
     }
-    main { max-width: 920px; margin: 32px auto; padding: 0 20px; display: grid; gap: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .btn-light {
+      background: #ffffff;
+      color: var(--navy-dark);
+    }
+    .btn-outline {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Main navigation */
+    header.site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none !important;
+    }
+    nav.primary-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+    nav.primary-nav a {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Hero banner */
+    .hero {
+      position: relative;
+      min-height: 320px;
+      background: var(--navy) url("./assets/cover.jpg") center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: #ffffff;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(21, 38, 54, 0.82) 0%, rgba(21, 38, 54, 0.45) 100%);
+    }
+    .hero-content {
+      position: relative;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 620px;
+      color: #eef4f9;
+    }
+
+    /* Content sections */
+    .container {
+      padding-top: 32px;
+      padding-bottom: 48px;
+    }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 6px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      font-size: 1.45rem;
+    }
+    .notice {
+      background: var(--notice-bg);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 4px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
       padding: 20px;
     }
-    .card h2 { margin: 0 0 10px; font-size: 1.15rem; }
-    ul { margin: 0; padding-left: 18px; }
-    li { margin: 6px 0; }
-    a { color: var(--accent); }
-    footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 24px 20px 40px; }
+    .tile h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+    .tile p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #d7e1ea;
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      padding-top: 36px;
+      padding-bottom: 36px;
+    }
+    footer h3 {
+      margin: 0 0 10px;
+      color: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+    }
+    footer a { color: #b7d7f2; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #b4c3d1;
+    }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div>
-      <h1>Smith Farm HOA</h1>
-      <p>Apex, North Carolina</p>
-      <a class="btn" href="https://committees.smithfarmapex.org">Committee Portal</a>
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span>Apex, NC &bull; Community Information Hub</span>
+      <div class="utility-actions">
+        <a class="btn btn-light" href="https://committees.smithfarmapex.org">HOA Committee Portal</a>
+        <a class="btn btn-outline" href="https://engage.goenumerate.com/s/smithfarmofapex/index.php" target="_blank" rel="noopener">Resident Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top">Smith Farm of Apex HOA</a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#about">About Us</a>
+        <a href="#resources">Documents &amp; Info</a>
+        <a href="#committees">Committees</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
     </div>
   </header>
-
-  <main>
-    <section class="grid">
-      <div class="card">
-        <h2>Community Links</h2>
-        <ul>
-          <li><a href="https://committees.smithfarmapex.org">Committee Discussions &amp; Files</a></li>
-          <li><a href="https://example.com/payments">Dues &amp; Account Portal</a></li>
-          <li><a href="https://example.com/governing-docs">CC&amp;Rs &amp; Bylaws</a></li>
-        </ul>
+<!--
+  <section id="top" class="hero">
+    <div class="hero-content">
+      <h1>Smith Farm of Apex Homeowners Association, Inc.</h1>
+      <p>Welcome to our neighborhood information page. Access homeowner account services, community updates, and committee resources.</p>
+      <a class="btn btn-light" href="https://emp.cincwebaxis.com/254" target="_blank" rel="noopener">Go to Resident Portal</a>
+    </div>
+  </section>
+-->
+  <main class="container">
+    <section id="about" class="card">
+      <h2>Welcome to Smith Farm of Apex</h2>
+      <p>
+        Homeowner billing, property records, covenants, calendars, and architectural requests are managed through
+        Elite Management Professionals on CINC WebAxis. Active board and committee members can sign in to the
+        private workspace at <code>committees.smithfarmapex.org</code>.
+      </p>
+      <div class="notice">
+        <strong>Office Hours:</strong> Monday–Thursday 8:30 AM–5:30 PM, Friday 8:30 AM–1:00 PM.<br />
+        <strong>After-Hours Emergencies:</strong> 866-814-4072 (fire, flood, or urgent property damage).
       </div>
+    </section>
 
-      <div class="card">
-        <h2>Contacts &amp; Committees</h2>
-        <ul>
-          <li>General / Admin: <a href="mailto:admin@smithfarmapex.org">admin@smithfarmapex.org</a></li>
-          <li>HOA Board: <a href="mailto:board@smithfarmapex.org">board@smithfarmapex.org</a></li>
-          <li>Garden Committee: <a href="mailto:garden@smithfarmapex.org">garden@smithfarmapex.org</a></li>
-        </ul>
+    <section id="resources" class="grid" aria-label="Quick Links">
+      <div class="tile">
+        <h3>Homeowner Account &amp; Dues</h3>
+        <p>View property details, pay assessments, submit ARC requests, and check community documents.</p>
+        <a href="https://emp.cincwebaxis.com/254" target="_blank" rel="noopener">Open CINC Portal &rarr;</a>
+      </div>
+      <div id="committees" class="tile">
+        <h3>Committee Portal</h3>
+        <p>Restricted workspace for authorized committee members using Google Workspace sign-in.</p>
+        <a href="https://committees.smithfarmapex.org">Sign in to Committees &rarr;</a>
+      </div>
+      <div class="tile">
+        <h3>Management Contact</h3>
+        <p>Reach out to Elite Management Professionals for account questions or general HOA inquiries.</p>
+        <a href="mailto:ericbrowning@elite-mgmt.com">Email Management &rarr;</a>
       </div>
     </section>
   </main>
 
-  <footer>Smith Farm Homeowners Association &middot; Apex, NC</footer>
+  <footer id="contact">
+    <div class="footer-inner">
+      <div>
+        <h3>Smith Farm of Apex Homeowners Association, Inc.</h3>
+        <p>
+          4112 Blue Ridge Road, Suite 100<br />
+          Raleigh, NC 27612<br />
+          Phone: (919) 233-7660<br />
+          Email: <a href="mailto:ericbrowning@elite-mgmt.com">ericbrowning@elite-mgmt.com</a>
+        </p>
+      </div>
+      <div>
+        <h3>Portals &amp; Policies</h3>
+        <p>
+          Managed by Elite Management Professionals<br />
+          <a href="https://emp.cincwebaxis.com/254" target="_blank" rel="noopener">CINC WebAxis Portal</a> &bull;
+          <a href="https://committees.smithfarmapex.org">Committee Portal</a><br />
+          <a href="mailto:admin@smithfarmapex.org">Site Administrator</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Smith Farm of Apex Homeowners Association, Inc. &bull; Static Landing Page
+    </div>
+  </footer>
 </body>
-</html> 
+</html>
